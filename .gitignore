@@ -1,0 +1,7 @@
+node_modules/
+dist/
+playwright-report/
+test-results/
+scripts/.prepare-boundaries-cache/
+.vscode/
+__pycache__/

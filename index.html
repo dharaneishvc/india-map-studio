@@ -1,0 +1,131 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>India Map Studio</title>
+    <meta name="description" content="Free, private choropleth maps of India: colour states, districts, taluks and blocks with your data, then download SVG or PNG. Runs in your browser; nothing is uploaded." />
+    <meta name="author" content="Dharaneish V C" />
+    <meta name="theme-color" content="#103c37" />
+    <link rel="icon" type="image/svg+xml" href="./logo.svg" />
+    <link rel="icon" type="image/png" sizes="192x192" href="./icon-192.png" />
+    <link rel="apple-touch-icon" href="./apple-touch-icon.png" />
+    <!-- Link previews need absolute URLs. Change them if you host elsewhere. -->
+    <link rel="canonical" href="https://dharaneishvc.github.io/india-map-studio/" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="India Map Studio" />
+    <meta property="og:title" content="India Map Studio" />
+    <meta property="og:description" content="Free, private choropleth maps of India: colour states, districts, taluks and blocks with your data, then download SVG or PNG." />
+    <meta property="og:url" content="https://dharaneishvc.github.io/india-map-studio/" />
+    <meta property="og:image" content="https://dharaneishvc.github.io/india-map-studio/og-image.png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="India Map Studio: a coloured map of Indian states" />
+    <meta name="twitter:card" content="summary_large_image" />
+  </head>
+  <body>
+    <header class="masthead">
+      <span class="brand"><img src="./logo.svg" width="24" height="24" alt="" />India Map Studio</span><span class="local">Browser-only workspace</span>
+    </header>
+    <main class="workspace">
+      <section class="intro">
+        <p class="eyebrow">CHOROPLETH BUILDER</p>
+        <h1>Make a map from your data</h1>
+        <p>Explore Indian boundaries, match your own values, and export a map. Your files stay in this browser.</p>
+      </section>
+      <div class="studio">
+        <aside aria-label="Map controls">
+          <section class="panel">
+            <h2><span>01</span> Choose area</h2>
+            <label for="state">State / UT</label>
+            <select id="state"></select>
+            <label for="district">District</label>
+            <select id="district"></select>
+            <label for="layer">Show on map</label>
+            <select id="layer"></select>
+            <p class="hint">Tip: you can also click a state, then a district, on the map.</p>
+            <details>
+              <summary>Use your own boundaries</summary>
+              <label for="boundary-file">GeoJSON polygons</label>
+              <input id="boundary-file" type="file" accept=".geojson,.json" />
+              <p class="hint">Use this for local village, town, forest, or constituency layers not in the catalog.</p>
+            </details>
+          </section>
+          <section class="panel">
+            <h2><span>02</span> Data</h2>
+            <p class="hint lead">Type a value next to each area. The map colours as you type.</p>
+            <label for="value-name">What the values measure</label>
+            <input id="value-name" maxlength="80" value="Value" />
+            <div class="entry">
+              <table>
+                <thead><tr><th scope="col">Area name</th><th scope="col">Value</th></tr></thead>
+                <tbody id="entry-rows"></tbody>
+              </table>
+            </div>
+            <p class="hint" id="entry-info"></p>
+            <div class="button-row"><button id="sample" type="button">Try sample values</button><button id="entry-clear" type="button" disabled>Clear values</button></div>
+            <h3>Or use a spreadsheet</h3>
+            <label for="data-file">Upload a table</label>
+            <input id="data-file" type="file" accept=".xlsx,.xls,.ods,.csv,.tsv,.json" />
+            <details>
+              <summary>Paste a table</summary>
+              <label for="paste">CSV or tab-separated cells</label>
+              <textarea id="paste" rows="4" placeholder="name,value"></textarea>
+              <button id="paste-use" type="button">Use pasted data</button>
+            </details>
+            <div class="button-row"><button id="template" type="button">Get CSV template</button></div>
+            <p class="hint">The template lists every area on the map in a <b>name</b> column (plus <b>district</b> in state-wide views) with an empty <b>value</b> column.</p>
+            <div id="table-options" hidden>
+              <label for="sheet">Sheet</label><select id="sheet" disabled></select>
+              <div class="pair">
+                <div><label for="key">Table join column</label><select id="key" disabled></select></div>
+                <div><label for="property">Boundary join field</label><select id="property"></select></div>
+              </div>
+              <label for="metric">Value column</label><select id="metric" disabled></select>
+              <div class="button-row"><button id="apply" class="primary" type="button" disabled>Apply data</button><button id="clear" type="button" disabled>Clear</button></div>
+              <p class="hint" id="table-info"></p>
+            </div>
+          </section>
+          <section class="panel">
+            <h2><span>03</span> Style</h2>
+            <label for="title">Map title</label><input id="title" maxlength="90" placeholder="Use map area name" />
+            <label for="palette">Linear gradient</label>
+            <select id="palette">
+              <option value="#e5f4ee,#07534c">Mint to teal</option>
+              <option value="#fff1c9,#a12535">Cream to crimson</option>
+              <option value="#eef4ff,#27398f">Ice to indigo</option>
+              <option value="#fffdf5,#3c132a">Cream to plum</option>
+              <option value="custom">Custom</option>
+            </select>
+            <div class="pair">
+              <label>Low <input id="low" type="color" value="#e5f4ee" /></label>
+              <label>High <input id="high" type="color" value="#07534c" /></label>
+            </div>
+          </section>
+        </aside>
+        <section class="panel canvas-panel" aria-label="Map preview">
+          <div class="canvas-head">
+            <nav id="crumbs" aria-label="Boundary path"></nav>
+            <div class="button-row">
+              <label class="check names-toggle"><input id="labels" type="checkbox" checked /> Show names</label>
+              <button id="svg" type="button" disabled>Download SVG</button>
+              <button id="png" class="primary" type="button" disabled>Download PNG</button>
+            </div>
+          </div>
+          <p id="status" role="status">Loading the boundary catalog…</p>
+          <div id="map"></div>
+          <p id="feature" class="feature" aria-live="polite">Select an area to see its name and value.</p>
+          <details id="diagnostics" hidden><summary>Join diagnostics</summary><pre id="issues"></pre></details>
+          <p id="attribution" class="hint"></p>
+          <p class="hint">Boundary vintages vary by layer. Check the year before joining Census or other historical data.</p>
+        </section>
+      </div>
+    </main>
+    <footer class="credit">
+      Developed by Dharaneish V C
+      <a href="https://github.com/dharaneishvc" target="_blank" rel="noreferrer">GitHub</a>
+      <a href="https://www.linkedin.com/in/dharaneishvc" target="_blank" rel="noreferrer">LinkedIn</a>
+    </footer>
+    <script type="module" src="/src/app.js"></script>
+  </body>
+</html>

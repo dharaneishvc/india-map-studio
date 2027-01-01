@@ -1,0 +1,153 @@
+{
+  "snapshot": "1c423398df24ddf6e730b116567d2181c9782778d0459c3f3b76ca2f9f12b6bc",
+  "layers": {
+    "ADM1": {
+      "features": 36,
+      "files": 1,
+      "apiCount": 36,
+      "recoveredFromFull": []
+    },
+    "ADM2": {
+      "nationalFile": "adm2/india.geojson",
+      "features": 735,
+      "files": 36,
+      "apiCount": 736,
+      "recoveredFromFull": [],
+      "assignments": {
+        "contained": 734,
+        "nearest": 1
+      },
+      "assignmentExceptions": [
+        {
+          "id": "76128533B41477629049356",
+          "name": "Lakshadweep",
+          "parent": "93758946B88911709756101",
+          "method": "nearest",
+          "distanceKm": 35.52
+        }
+      ],
+      "parentsWithoutFeatures": []
+    },
+    "ADM3": {
+      "features": 6820,
+      "files": 734,
+      "apiCount": 6836,
+      "recoveredFromFull": [],
+      "assignments": {
+        "contained": 6811,
+        "nearest": 9
+      },
+      "assignmentExceptions": [
+        {
+          "id": "7132399B18578433053660",
+          "name": "Kiltan",
+          "parent": "76128533B41477629049356",
+          "method": "nearest",
+          "distanceKm": 0.07
+        },
+        {
+          "id": "7132399B33964247530713",
+          "name": "Rajnagar",
+          "parent": "76128533B98951704707517",
+          "method": "nearest",
+          "distanceKm": 0.6
+        },
+        {
+          "id": "7132399B49087193871185",
+          "name": "Chetlat",
+          "parent": "76128533B41477629049356",
+          "method": "nearest",
+          "distanceKm": 0.86
+        },
+        {
+          "id": "7132399B52243321918383",
+          "name": "Andrott",
+          "parent": "76128533B41477629049356",
+          "method": "nearest",
+          "distanceKm": 0.6
+        },
+        {
+          "id": "7132399B57631907976765",
+          "name": "Agatti",
+          "parent": "76128533B41477629049356",
+          "method": "nearest",
+          "distanceKm": 0.09
+        },
+        {
+          "id": "7132399B59287753107306",
+          "name": "Minicoy",
+          "parent": "76128533B41477629049356",
+          "method": "nearest",
+          "distanceKm": 0.79
+        },
+        {
+          "id": "7132399B63491426849024",
+          "name": "Nancowry",
+          "parent": "76128533B33103505211400",
+          "method": "nearest",
+          "distanceKm": 0.04
+        },
+        {
+          "id": "7132399B93602203490967",
+          "name": "Bitra",
+          "parent": "76128533B41477629049356",
+          "method": "nearest",
+          "distanceKm": 0.58
+        },
+        {
+          "id": "7132399B93646163945272",
+          "name": "Amini",
+          "parent": "76128533B41477629049356",
+          "method": "nearest",
+          "distanceKm": 1.69
+        }
+      ],
+      "parentsWithoutFeatures": [
+        "76128533B83105693975079"
+      ]
+    },
+    "ADM4": {
+      "features": 7143,
+      "files": 734,
+      "apiCount": 7152,
+      "recoveredFromFull": [],
+      "assignments": {
+        "contained": 7139,
+        "nearest": 4
+      },
+      "assignmentExceptions": [
+        {
+          "id": "45978901B21693542304972",
+          "name": "Rajnagar",
+          "parent": "76128533B98951704707517",
+          "method": "nearest",
+          "distanceKm": 0.27
+        },
+        {
+          "id": "45978901B36245825310308",
+          "name": "Not Under Any Cd Block",
+          "parent": "76128533B45072089356239",
+          "method": "nearest",
+          "distanceKm": 0.62
+        },
+        {
+          "id": "45978901B70765350366999",
+          "name": "Chetlat",
+          "parent": "76128533B41477629049356",
+          "method": "nearest",
+          "distanceKm": 0.45
+        },
+        {
+          "id": "45978901B79515618166793",
+          "name": "Nancowrie",
+          "parent": "76128533B33103505211400",
+          "method": "nearest",
+          "distanceKm": 0.04
+        }
+      ],
+      "parentsWithoutFeatures": [
+        "76128533B83105693975079"
+      ]
+    }
+  }
+}
